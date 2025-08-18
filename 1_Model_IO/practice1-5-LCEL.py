@@ -21,3 +21,13 @@ chain = prompt | llm | output_perser
 response = chain.invoke({"question": "Pythonとは何ですか？"})
 
 print(response)
+
+# このパイプライン構文は LangChain の Runnable 機能。
+# 左から右へ処理を順番に渡していく「データフロー」を定義している。
+# 具体的には：
+# 1. prompt     : PromptTemplate → 入力辞書の値を埋め込み、最終的なプロンプト文字列を生成
+# 2. llm        : ChatOpenAI → プロンプト文字列を LLM に渡し、AIMessage 形式の応答を受け取る
+# 3. output_parser : StrOutputParser → AIMessage から .content 部分だけを抽出して純粋な文字列として返す
+#
+# このように定義した chain は chain.invoke({"question": "..."}) のように呼び出せば、
+# 一連の処理がまとめて実行される。

@@ -29,3 +29,23 @@ output_perser = StrOutputParser()
 persed_response = output_perser.invoke(response)
 
 print(persed_response)
+
+# StrOutputParser は LangChain の出力パーサークラスの1つ。
+# 主な特徴：
+# 1. **LLMの出力を純粋な文字列として返す**
+#    - ChatOpenAI や PromptTemplate の結果（AIMessageやPromptValueなど）から
+#      .content 部分だけを抽出して返す
+#
+# 2. **形式変換を行わないシンプルなパーサー**
+#    - JSONや構造化データに変換するOutputParserと違い、
+#      出力をそのままテキストとして利用できる
+#
+# 3. **チェーンに組み込みやすい**
+#    - prompt | llm | StrOutputParser() のように繋げて、
+#      常に文字列で受け取れるようにする
+#
+# 4. **用途**
+#    - 生成テキストのまま表示したい場合
+#    - 後段で正規表現や自然言語処理をかけたい場合
+#
+# 実務では、出力を加工せず使うときやデバッグ時に便利。
